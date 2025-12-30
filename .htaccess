@@ -1,0 +1,26 @@
+# ============================================
+# ROOT .htaccess (project-root/.htaccess)
+# ============================================
+
+# Disable directory browsing
+Options -Indexes +FollowSymLinks
+
+# Enable rewriting
+RewriteEngine On
+
+# Block sensitive folders (first layer protection)
+RewriteRule ^(app|src|views|storage|vendor|limiter_data)(/.*)?$ - [F,L]
+
+# Block hidden files (.env, .git, .htaccess)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Block composer/config files
+<FilesMatch "(composer\.(json|lock)|package(-lock)?\.json|\.env)$">
+    Require all denied
+</FilesMatch>
+
+# Redirect all requests to public folder
+RewriteCond %{REQUEST_URI} !^/public/
+RewriteRule ^(.*)$ public/$1 [L]

@@ -1,0 +1,31 @@
+# ============================================
+# PUBLIC .htaccess (public/.htaccess)
+# ============================================
+
+# Disable directory browsing
+Options -Indexes +FollowSymLinks
+
+# Enable rewriting
+RewriteEngine On
+
+# Set base (change to /yourfolder/ for localhost subdirectory like /ati/)
+RewriteBase /
+
+# Block sensitive folders (second layer protection)
+RewriteRule ^(app|src|views|storage|vendor|limiter_data)(/.*)?$ - [F,L]
+
+# Block hidden files
+RewriteRule "(^|/)\." - [F,L]
+
+# Route to index.php (except real files/folders)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
+
+# Remove trailing slashes (SEO friendly)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [R=301,L]
+
+# Set default charset
+AddDefaultCharset UTF-8
